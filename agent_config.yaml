@@ -1,0 +1,18 @@
+mcp_servers:
+  metmuseum:
+    args:
+    - run
+    - -i
+    - --rm
+    - mcp/metmuseum
+    command: docker
+    transport: stdio
+model:
+  api_key: $LITELLM_KEY
+  name: nvidia/nemotron-3-super-120b-a12b
+  temperature: 0.5
+  url: https://litellm.apps.inference-tme.nvidia.com/v1
+system_prompt: You are a helpful assistant
+tool_prompt_hints:
+  metmuseum: When calling metmuseum MCP server only do 5 searches maximum. Use search-objects
+    and get-museum-objects.
